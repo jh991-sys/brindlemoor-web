@@ -1,3 +1,5 @@
 export function loginRedirectUrl(returnTo: string): string {
-  return "/login?returnTo=" + encodeURIComponent(returnTo);
+  // Safari drops the fragment on 302; use an absolute path and encode fully.
+  const safe = encodeURIComponent(returnTo);
+  return "/login?returnTo=" + safe + "&v=2";
 }
