@@ -1,4 +1,5 @@
 import { cartTotal, CartLine } from "./cart.js";
-export function checkout(lines: CartLine[]): { total: number } {
-  return { total: cartTotal(lines) };
+export interface CheckoutResult { total: number; steps: string[]; }
+export function checkout(lines: CartLine[]): CheckoutResult {
+  return { total: cartTotal(lines), steps: ["address", "payment", "review"] };
 }
